@@ -1,0 +1,333 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="NguoiDung.master.cs" Inherits="NTM_CuaHangThoiTrangHeyyou.NguoiDung.NguoiDung" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <meta charset="utf-8">
+    <title>heyyoustudio.vn</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <!-- Favicon -->
+    <link href="/HinhAnh/logo.png" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="../NguoiDungTemplate/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="../NguoiDungTemplate/css/style.css" rel="stylesheet">
+
+    <!-- Add particles.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <style>
+        .text-primary {
+            color: black !important;
+        }
+
+        .hover-link:hover,
+        .hover-icon:hover,
+        .nav-link:hover,
+        .btn:hover {
+            background-color: #000 !important;
+            color: #fff !important;
+            border-color: #000 !important;
+        }
+
+        .border-right {
+            border-right: 1px solid #ccc !important;
+        }
+
+        .badge-dark {
+            background-color: #000;
+            color: #fff;
+            padding: 3px 7px;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        body {
+            background-color: #fff;
+            color: #000;
+        }
+.card-footer {
+  background-color: #000 !important;
+}
+
+.card-footer .text-primary {
+  color: #fff !important;
+}
+
+    </style>
+    <script>
+        $(function () {
+            var url = window.location.href;
+
+            $("#navbarCollapse a").each(function () {
+                if (url == this.href) {
+                    $(this).addClass("active");
+                }
+            });
+
+            updateCartCount();
+        });
+
+        function updateCartCount() {
+            $.ajax({
+                url: '/NguoiDung/GetCartCount.aspx',
+                method: 'GET',
+                success: function (data) {
+                    $('.cart_link .badge').text(data);
+                    if (data == "0" || !data) {
+                        $('.cart_link .badge').hide();
+                    } else {
+                        $('.cart_link .badge').show();
+                    }
+                },
+                error: function () {
+                    console.log("Không thể lấy số lượng giỏ hàng");
+                }
+            });
+        }
+
+
+    </script>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div id="particles-js" style="position: absolute; width: 100%; height: 100%; z-index: -1;"></div>
+
+        <% string navClass = string.Empty;
+            if (Request.Url.AbsoluteUri.ToString().Contains("TrangChu.aspx"))
+            {
+                navClass = "show";
+            }
+            else
+            {
+                navClass = "position-absolute";
+            }
+        %>
+        <!-- Topbar Start -->
+        <div class="container-fluid">
+            <div class="row align-items-center py-3 px-xl-5">
+                <!-- Logo -->
+                <div class="col-lg-3 d-none d-lg-flex justify-content-center align-items-center">
+                    <a class="text-decoration-none">
+                        <h1 class="m-0 display-5 font-weight-semi-bold text-center">
+                            <img src="/HinhAnh/logo_dep.png" alt="Logo" width="200" height="40">
+                        </h1>
+                    </a>
+                </div>
+
+                <div class="navbar-nav ml-auto py-0 d-flex ">
+
+                    <asp:Panel ID="pnlChuaDangNhap" runat="server" CssClass="d-flex align-items-center">
+                        <a href="DangNhap.aspx" class="nav-item nav-link px-3 border-right text-dark fw-bold hover-link">Đăng nhập</a>
+                        <a href="DangKy.aspx" class="nav-item nav-link px-3 text-dark fw-bold hover-link">Đăng ký</a>
+                    </asp:Panel>
+
+                    <asp:Panel ID="pnlDaDangNhap" runat="server" Visible="false" CssClass="d-flex align-items-center">
+                        <asp:LinkButton ID="btnDangXuat" runat="server"
+                            CssClass="nav-item nav-link px-3 border-right text-dark fw-bold hover-link"
+                            OnClick="btnDangXuat_Click">Đăng xuất</asp:LinkButton>
+                    </asp:Panel>
+
+                    <div class="d-flex  ml-3">
+
+                        <!-- Giỏ hàng -->
+                        <a href="GioHang.aspx" class="nav-link cart_link px-3 position-relative d-flex align-items-center text-dark hover-icon">
+                            <i class="fas fa-shopping-cart fa-lg"></i>
+                            <span class="badge badge-pill badge-dark position-absolute" style="top: -5px; right: -5px; font-size: 12px;">
+                                <% Response.Write(Session["cartCount"] != null ? Session["cartCount"].ToString() : "0"); %>
+                            </span>
+                        </a>
+
+                        <!-- User icon -->
+                        <asp:LinkButton ID="btnTK" runat="server"
+                            CssClass="d-flex justify-content-center align-items-center px-2 hover-icon"
+                            Style="width: 40px; height: 40px; background-color: #fff; color: #000; border: 1px solid #000; margin-left: 10px;"
+                            OnClick="btnTK_Click">
+                        <i class="fa fa-user"></i>
+                        </asp:LinkButton>
+                        <!-- Tên người dùng -->
+                        <asp:Label ID="lblUserName" runat="server" CssClass="ml-2 font-weight-bold text-dark"></asp:Label>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!-- Topbar End -->
+        <div class="container-fluid mb-1">
+            <div class="row justify-content-center border-top px-xl-5">
+                <div class="col-lg-12">
+                    <nav class="navbar navbar-expand-lg bg-light navbar-light py-3 py-lg-0 px-0">
+                        <!-- Logo cho mobile -->
+                        <a class="text-decoration-none d-block d-lg-none">
+                            <h1 class="m-0 display-5 font-weight-semi-bold text-center">
+                                <img src="/HinhAnh/logo.png" alt="TikTok" width="20" height="20">
+                            </h1>
+                        </a>
+
+                        <!-- Toggler -->
+                        <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+
+                        <!-- Navbar content -->
+                        <div class="collapse navbar-collapse border-x" id="navbarCollapse">
+                            <div class="navbar-nav mr-auto">
+                                <a href="TrangChu.aspx" class="nav-item nav-link">Trang Chủ</a>
+
+                                <div class="nav-item dropdown">
+                                    <a href="CuaHang.aspx" class="nav-link dropdown-toggle">Cửa Hàng
+                                    </a>
+                                    <div class="dropdown-menu rounded-0 m-0" aria-labelledby="shopDropdown">
+                                        <asp:Repeater ID="rptCategories" runat="server">
+                                            <ItemTemplate>
+                                                <a class="dropdown-item" href='CuaHang.aspx?madm=<%# Eval("MaDanhMuc") %>'>
+                                                    <%# Eval("TenDanhMuc") %>
+                                                </a>
+                                            </ItemTemplate>
+                                        </asp:Repeater>
+                                    </div>
+                                </div>
+
+
+                                <a href="LienHe.aspx" class="nav-item nav-link">Liên Hệ</a>
+                                <a href="GioiThieu.aspx" class="nav-item nav-link">Giới Thiệu</a>
+                            </div>
+                            <br />
+
+
+
+                            <div class="d-flex align-items-center">
+<input type="text" id="searchInput" class="form-control search-input" placeholder="Tìm kiếm sản phẩm">
+<div class="input-group-append">
+    <span id="searchBtn" class="input-group-text bg-transparent text-primary" style="cursor: pointer;">
+        <i class="fa fa-search"></i>
+    </span>
+</div>
+                                <script>
+                                    $(document).ready(function () {
+                                        $('#searchInput').on('keypress', function (e) {
+                                            if (e.which == 13) {
+                                                searchProductHeader();
+                                            }
+                                        });
+                                        $('#searchBtn').on('click', function () {
+                                            searchProductHeader();
+                                        });
+
+                                        function searchProductHeader() {
+                                            var keyword = $('#searchInput').val().trim();
+                                            window.location.href = '/NguoiDung/CuaHang.aspx?search=' + encodeURIComponent(keyword);
+                                        }
+                                    });
+                                    function searchProductHeader() {
+                                        var keyword = $('#searchInput').val().trim();
+                                        if (!keyword) {
+                                            Swal.fire('Vui lòng nhập từ khoá tìm kiếm!');
+                                            return;
+                                        }
+                                        window.location.href = '/NguoiDung/CuaHang.aspx?search=' + encodeURIComponent(keyword);
+                                    }
+                                </script>
+                            </div>
+                        </div>
+                    </nav>
+
+                    <asp:Panel ID="Panel1" runat="server"></asp:Panel>
+                    <asp:Panel ID="pmlSliderUC" runat="server"></asp:Panel>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+
+        <!-- Footer -->
+ <footer class="container-fluid footer">
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <h3>VỀ HEYYOU!</h3>
+            <p><strong>Heyyou!</strong> là thương hiệu thời trang nội địa Việt Nam, ra đời vào ngày <strong>07/06/2019</strong>. Với hơn <strong>6 năm hoạt động</strong>, Heyyou! không ngừng sáng tạo và cập nhật xu hướng mới nhằm mang đến những sản phẩm thời trang hiện đại, cá tính dành riêng cho giới trẻ Việt.</p>
+            <p>Tên gọi <em>"Heyyou!"</em> thể hiện sự <strong>trẻ trung, năng động, gần gũi</strong> – đúng với đối tượng khách hàng mà thương hiệu hướng tới.</p>
+        </div>
+
+        <div class="col-lg-3 mb-4">
+            <h3>THÔNG TIN LIÊN HỆ</h3>
+            <p>📍 Địa chỉ: 5B Đường số 2, Khu phố 1, P. Tam Bình, Thủ Đức, TP.HCM</p>
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.189040242017!2d106.7521580757636!3d10.87333135734292!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317527bb20e682d5%3A0x9c3cb2f0b5468cfb!2zNSBCxINuZyBz4buRIDIsIFTDom0gQsOsbmgsIFTDom0gQsOsbmgsIFTDuW5nIEjhu41jLCBIw7JhIENow60gTWluaCwgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1751788765432!5m2!1svi!2s"
+                width="100%" height="180" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+
+        <div class="col-lg-3 mb-4">
+            <h3>CHÍNH SÁCH</h3>
+            <p><a href="ChinhSach.aspx?type=baomat">Chính sách bảo mật</a></p>
+<p><a href="ChinhSach.aspx?type=doitra">Chính sách đổi trả và hoàn tiền</a></p>
+<p><a href="ChinhSach.aspx?type=giaohang">Chính sách giao hàng & thanh toán</a></p>
+<p><a href="ChinhSach.aspx?type=baohanh">Chính sách bảo hành sản phẩm</a></p>
+<p><a href="ChinhSach.aspx?type=huongdan">Hướng dẫn mua hàng</a></p>
+
+        </div>
+
+        <div class="col-lg-3 mb-4">
+            <h3>MẠNG XÃ HỘI</h3>
+            <p><image src="/HinhAnh/icons8-facebook-logo-50.svg"></image> <a href="https://www.facebook.com/heyyoustudioo" target="_blank">Facebook Fanpage</a></p>
+            <p><image src="/HinhAnh/icons8-instagram-logo-50.svg"></image> <a href="https://www.instagram.com/heyyou.officiall/" target="_blank">Instagram: @heyyou.officiall</a></p>
+            <p><image src="/HinhAnh/icons8-tiktok-50.svg"></image> <a href="https://www.tiktok.com/@heyyoustudio" target="_blank">TikTok: @heyyoustudio</a></p>
+            <p><image src="/HinhAnh/icons8-shopee-50.svg"></image> <a href="https://shopee.vn/heyyoustudio.vn" target="_blank">Shopee Mall</a></p>
+        </div>
+    </div>
+
+    <div class="footer-bottom text-center">
+        Copyright © 2025 by <strong>Nguyễn Thảo My</strong>
+    </div>
+</footer>
+    </form>
+
+    <a href="#" class="btn btn-primary back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+    <!-- Scripts -->
+    <script src="../NguoiDungTemplate/js/jquery-3.4.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+    <script src="../NguoiDungTemplate/lib/easing/easing.min.js"></script>
+    <script src="../NguoiDungTemplate/lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="../NguoiDungTemplate/mail/jqBootstrapValidation.min.js"></script>
+    <script src="../NguoiDungTemplate/mail/contact.js"></script>
+    <script src="../NguoiDungTemplate/js/main.js"></script>
+
+    <div class="float-contact">
+        <button class="chat-zalo">
+            <a href="https://zalo.me/02822086269" target="_blank" style="color: white; text-decoration: none;">
+                <img src="/HinhAnh/icons8-zalo.svg" width="25px" />
+            </a>
+        </button>
+        <button class="chat-face">
+            <a href="https://www.facebook.com/heyyoustudioo" target="_blank" style="color: white; text-decoration: none;">
+                <i class="fab fa-facebook-messenger"></i>
+            </a>
+        </button>
+        <button class="hotline-btn">
+            <a href="tel:#" style="color: white; text-decoration: none;">
+                <i class="fas fa-phone-alt"></i>
+            </a>
+        </button>
+    </div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\HK2_2025\\THNN\\2221004228_NguyenThaoMy_2521101166007\\Source_Code\\NTM_CuaHangThoiTrangHeyyou\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B559D902-86BC-44ED-85BB-4BDEA8C6CCC5}|NTM_CuaHangThoiTrangHeyyou\\NTM_CuaHangThoiTrangHeyyou.csproj|d:\\hk2_2025\\thnn\\2221004228_nguyenthaomy_2521101166007\\source_code\\ntm_cuahangthoitrangheyyou\\ntm_cuahangthoitrangheyyou\\nguoidung\\cuahang.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{B559D902-86BC-44ED-85BB-4BDEA8C6CCC5}|NTM_CuaHangThoiTrangHeyyou\\NTM_CuaHangThoiTrangHeyyou.csproj|solutionrelative:ntm_cuahangthoitrangheyyou\\nguoidung\\cuahang.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B559D902-86BC-44ED-85BB-4BDEA8C6CCC5}|NTM_CuaHangThoiTrangHeyyou\\NTM_CuaHangThoiTrangHeyyou.csproj|d:\\hk2_2025\\thnn\\2221004228_nguyenthaomy_2521101166007\\source_code\\ntm_cuahangthoitrangheyyou\\ntm_cuahangthoitrangheyyou\\nguoidung\\giohang.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{B559D902-86BC-44ED-85BB-4BDEA8C6CCC5}|NTM_CuaHangThoiTrangHeyyou\\NTM_CuaHangThoiTrangHeyyou.csproj|solutionrelative:ntm_cuahangthoitrangheyyou\\nguoidung\\giohang.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B559D902-86BC-44ED-85BB-4BDEA8C6CCC5}|NTM_CuaHangThoiTrangHeyyou\\NTM_CuaHangThoiTrangHeyyou.csproj|d:\\hk2_2025\\thnn\\2221004228_nguyenthaomy_2521101166007\\source_code\\ntm_cuahangthoitrangheyyou\\ntm_cuahangthoitrangheyyou\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{B559D902-86BC-44ED-85BB-4BDEA8C6CCC5}|NTM_CuaHangThoiTrangHeyyou\\NTM_CuaHangThoiTrangHeyyou.csproj|solutionrelative:ntm_cuahangthoitrangheyyou\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CuaHang.aspx",
+              "DocumentMoniker": "D:\\HK2_2025\\THNN\\2221004228_NguyenThaoMy_2521101166007\\Source_Code\\NTM_CuaHangThoiTrangHeyyou\\NTM_CuaHangThoiTrangHeyyou\\NguoiDung\\CuaHang.aspx",
+              "RelativeDocumentMoniker": "NTM_CuaHangThoiTrangHeyyou\\NguoiDung\\CuaHang.aspx",
+              "ToolTip": "D:\\HK2_2025\\THNN\\2221004228_NguyenThaoMy_2521101166007\\Source_Code\\NTM_CuaHangThoiTrangHeyyou\\NTM_CuaHangThoiTrangHeyyou\\NguoiDung\\CuaHang.aspx",
+              "RelativeToolTip": "NTM_CuaHangThoiTrangHeyyou\\NguoiDung\\CuaHang.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2025-08-21T07:38:09.261Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GioHang.aspx",
+              "DocumentMoniker": "D:\\HK2_2025\\THNN\\2221004228_NguyenThaoMy_2521101166007\\Source_Code\\NTM_CuaHangThoiTrangHeyyou\\NTM_CuaHangThoiTrangHeyyou\\NguoiDung\\GioHang.aspx",
+              "RelativeDocumentMoniker": "NTM_CuaHangThoiTrangHeyyou\\NguoiDung\\GioHang.aspx",
+              "ToolTip": "D:\\HK2_2025\\THNN\\2221004228_NguyenThaoMy_2521101166007\\Source_Code\\NTM_CuaHangThoiTrangHeyyou\\NTM_CuaHangThoiTrangHeyyou\\NguoiDung\\GioHang.aspx",
+              "RelativeToolTip": "NTM_CuaHangThoiTrangHeyyou\\NguoiDung\\GioHang.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2025-08-21T07:38:06.876Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Web.config",
+              "DocumentMoniker": "D:\\HK2_2025\\THNN\\2221004228_NguyenThaoMy_2521101166007\\Source_Code\\NTM_CuaHangThoiTrangHeyyou\\NTM_CuaHangThoiTrangHeyyou\\Web.config",
+              "RelativeDocumentMoniker": "NTM_CuaHangThoiTrangHeyyou\\Web.config",
+              "ToolTip": "D:\\HK2_2025\\THNN\\2221004228_NguyenThaoMy_2521101166007\\Source_Code\\NTM_CuaHangThoiTrangHeyyou\\NTM_CuaHangThoiTrangHeyyou\\Web.config",
+              "RelativeToolTip": "NTM_CuaHangThoiTrangHeyyou\\Web.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2025-08-21T07:37:46.267Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedHeight": 200,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
